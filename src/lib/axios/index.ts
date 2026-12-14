@@ -11,10 +11,8 @@ async function authRequestInterceptor(config: AxiosRequestConfig) {
   if (currentUser) {
     const idToken = await currentUser.getIdToken();
 
-    config.headers = {
-      ...config.headers,
-      Authorization: `Bearer ${idToken}`,
-    };
+    config.headers = config.headers ?? {};
+    config.headers.Authorization = `Bearer ${idToken}`;
   }
 
   return config;
